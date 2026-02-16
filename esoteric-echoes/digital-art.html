@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Digital Art</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Esoteric Echoes — stories, musings, and digital art exploring reflection and curiosity."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+  })();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <header class="hero" style="padding:1rem 0;">
+      <h1>Digital Art</h1>
+      <p class="helper">Geometries, gradients, and small experiments with meaning.</p>
+    </header>
+
+    <section class="gallery">
+      <div class="tile panel"><div class="ph">Add your artwork (replace this tile image)</div></div>
+      <div class="tile panel"><div class="ph">Upload PNG/JPG to <code>/assets/images</code></div></div>
+      <div class="tile panel"><div class="ph">Link them here with &lt;img&gt;</div></div>
+      <div class="tile panel"><div class="ph">Keep files lightweight</div></div>
+    </section>
+
+    <p class="helper mt-8">Tip: export at ~1600px max width for fast loading. Use descriptive alt text for accessibility.</p>
+    
+  </main>
+  <footer></footer>
+</body>
+</html>

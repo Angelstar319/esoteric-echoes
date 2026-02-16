@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Share your thoughts</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Esoteric Echoes — stories, musings, and digital art exploring reflection and curiosity."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+  })();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <header class="hero" style="padding:1rem 0;">
+      <h1>Share your thoughts</h1>
+      <p class="helper">Experiences, insights, suggestions—about the site or about life. You're welcome here.</p>
+    </header>
+
+    <form class="panel" style="padding:1rem 1.2rem;" data-mailto>
+      <label for="name">Name</label>
+      <input id="name" name="name" placeholder="How should we address you?"/>
+
+      <label for="email">Email <span class="helper">(optional, for a reply)</span></label>
+      <input id="email" name="email" type="email" placeholder="you@example.com"/>
+
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        <option>Website feedback</option>
+        <option>Story idea</option>
+        <option>Personal reflection</option>
+        <option>Other</option>
+      </select>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="What's alive for you right now? What could be improved—on the site or in our shared practice of being human?"></textarea>
+
+      <button class="btn" type="submit">Send via Email</button>
+      <p class="helper">This opens your email app to send directly to <strong>maidment41@gmail.com</strong>. No data is stored on this site.</p>
+    </form>
+    
+  </main>
+  <footer></footer>
+</body>
+</html>

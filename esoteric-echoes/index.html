@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Home</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Esoteric Echoes — stories, musings, and digital art exploring reflection and curiosity."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+  })();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="hero container">
+    <div class="panel" style="padding:2rem;">
+      <p class="helper">A small sanctuary for seekers</p>
+      <h1>Follow the echo within.</h1>
+      <p>Where stories meet stillness, and curiosity becomes a compass. Wander through reflective musings, fiction, and spiritual notes—then leave a trace of your own.</p>
+      <div class="cta">
+        <a class="btn" href="/stories/">Read Stories →</a>
+        <a class="btn outline" href="/share-your-thoughts.html">Share your thoughts</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title"><span class="dot"></span><span>Featured</span></h2>
+    <div class="grid">
+      <article class="card panel">
+        <h3>On Quiet Courage</h3>
+        <time datetime="2026-02-16">Updated Feb 16, 2026</time>
+        <p class="mt-2">We tend to imagine courage as loud. But often, it is the steady choice to return—again and again—to what matters.</p>
+        <a class="btn mt-4 outline" href="/stories/self-reflection.html#quiet-courage">Read →</a>
+      </article>
+      <article class="card panel">
+        <h3>Listening for the Subtle</h3>
+        <p class="mt-2">Not every sign arrives like thunder. Some speak in the soft grammar of coincidence.</p>
+        <a class="btn mt-4 outline" href="/stories/spiritual.html#subtle">Read →</a>
+      </article>
+      <article class="card panel">
+        <h3>Digital Sigils</h3>
+        <p class="mt-2">A playful collection exploring geometry, color, and intention. Rendered as lightweight, web-friendly art tiles.</p>
+        <a class="btn mt-4 outline" href="/digital-art.html">View →</a>
+      </article>
+    </div>
+  </main>
+
+  <footer></footer>
+</body>
+</html>

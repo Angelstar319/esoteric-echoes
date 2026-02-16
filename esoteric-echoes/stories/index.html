@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Stories</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Esoteric Echoes — stories, musings, and digital art exploring reflection and curiosity."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+  })();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <header class="hero" style="padding:2rem 0 1rem;">
+      <h1>Stories</h1>
+      <p class="helper">Browse by theme—follow what resonates.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card panel" href="/stories/spiritual.html"><h3>Spiritual</h3><p>Notes from the inner wilderness.</p></a>
+      <a class="card panel" href="/stories/fiction.html"><h3>Fiction</h3><p>Short tales and speculative scenes.</p></a>
+      <a class="card panel" href="/stories/self-reflection.html"><h3>Self Reflection</h3><p>Journal-like fragments, lessons learned.</p></a>
+      <a class="card panel" href="/stories/family.html"><h3>Family</h3><p>Roots, lineage, and small miracles.</p></a>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

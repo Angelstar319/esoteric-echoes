@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Esoteric Echoes — stories, musings, and digital art exploring reflection and curiosity."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+  })();</script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <header class="hero" style="padding:1rem 0;">
+      <h1>Not Found</h1>
+      <p class="helper"></p>
+    </header>
+
+    <div class="center-wrap">
+      <div class="panel" style="padding:1.6rem; text-align:center;">
+        <h1>404</h1>
+        <p>Looks like this page wandered off. Let's head <a href="/">home</a>.</p>
+      </div>
+    </div>
+    
+  </main>
+  <footer></footer>
+</body>
+</html>
