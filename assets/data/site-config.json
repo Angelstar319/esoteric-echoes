@@ -1,0 +1,24 @@
+{
+  "siteTitle": "Esoteric Echoes",
+  "siteDescription": "A sanctuary for seekers — stories, wisdom, digital art, and mystical guidance",
+  "email": "maidment41@gmail.com",
+  "social": {
+    "github": "https://github.com/",
+    "x": "https://x.com/",
+    "instagram": "https://instagram.com/"
+  },
+  "navigation": [
+    { "href": "/", "label": "Home" },
+    { "href": "/stories/", "label": "Stories" },
+    { "href": "/wisdom.html", "label": "Wisdom" },
+    { "href": "/tarot.html", "label": "Tarot" },
+    { "href": "/digital-art.html", "label": "Art" },
+    { "href": "/share-your-thoughts.html", "label": "Share" },
+    { "href": "/contact.html", "label": "Contact" }
+  ],
+  "theme": {
+    "primaryColor": "#a78bfa",
+    "accentColor": "#34d399",
+    "backgroundColor": "#0b0b12"
+  }
+}

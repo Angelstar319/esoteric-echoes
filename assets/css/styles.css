@@ -8,6 +8,14 @@
   --accent: #34d399; /* emerald-400 */
   --danger: #f87171; /* red-400 */
   --ring: 0 0 0 3px rgba(167,139,250,.35);
+  
+  /* New mystical color variables */
+  --mystic-purple: #9d4edd;
+  --cosmic-blue: #4361ee;
+  --ethereal-teal: #06ffa5;
+  --moon-glow: #f4f1de;
+  --shadow-deep: #10002b;
+  --stardust: rgba(255, 255, 255, 0.6);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -103,3 +111,299 @@ small, .fineprint{color:var(--muted)}
 
 /* 404 */
 .center-wrap{min-height:60vh; display:grid; place-items:center}
+
+/* Enhanced Mystical Effects */
+
+/* Sacred geometry background pattern - Using inline SVG for GitHub Pages compatibility */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CiAgPGRlZnM+CiAgICA8cGF0dGVybiBpZD0ic2FjcmVkLXBhdHRlcm4iIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNjcsIDEzOSwgMjUwLCAwLjE1KSIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iMzAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNjcsIDEzOSwgMjUwLCAwLjEyKSIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iNzAiIGN5PSI1MCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgxNjcsIDEzOSwgMjUwLCAwLjEyKSIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzMiIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSg1MiwgMjExLCAxNTMsIDAuMSkiIHN0cm9rZS13aWR0aD0iMC41Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjYwIiBjeT0iMzIiIHI9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoNTIsIDIxMSwgMTUzLCAwLjEpIiBzdHJva2Utd2lkdGg9IjAuNSIvPgogICAgICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjY4IiByPSIyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDUyLCAyMTEsIDE1MywgMC4xKSIgc3Ryb2tlLXdpZHRoPSIwLjUiLz4KICAgICAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2OCIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSg1MiwgMjExLCAxNTMsIDAuMSkiIHN0cm9rZS13aWR0aD0iMC41Ii8+CiAgICA8L3BhdHRlcm4+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI3NhY3JlZC1wYXR0ZXJuKSIvPgo8L3N2Zz4=');
+  background-size: 400px 400px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Enhanced glass morphism with aurora effects */
+.panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(157, 78, 221, 0.05) 40%,
+    rgba(67, 97, 238, 0.05) 50%,
+    rgba(6, 255, 165, 0.05) 60%,
+    transparent 70%
+  );
+  animation: aurora 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes aurora {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(10%, 10%) rotate(90deg); }
+  50% { transform: translate(-10%, 10%) rotate(180deg); }
+  75% { transform: translate(10%, -10%) rotate(270deg); }
+}
+
+/* Card 3D hover effects */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(167, 139, 250, 0.2);
+}
+
+/* Search button styles */
+.search-button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text);
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.search-button:hover {
+  background: rgba(167, 139, 250, 0.1);
+  box-shadow: var(--ring);
+}
+
+/* Modal/Overlay base styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 11, 18, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-content {
+  background: rgba(15, 15, 25, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+
+/* Constellation background (subtle animation) */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(2px, 2px); }
+}
+
+.constellation-bg {
+  animation: drift 20s ease-in-out infinite;
+}
+
+/* Mystical loading animation */
+.loading {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(167, 139, 250, 0.3);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Wisdom post card styles */
+.wisdom-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.wisdom-card.featured {
+  grid-column: span 12;
+  background: linear-gradient(
+    135deg,
+    rgba(157, 78, 221, 0.1),
+    rgba(67, 97, 238, 0.08)
+  );
+  border: 1px solid rgba(157, 78, 221, 0.3);
+}
+
+.wisdom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  border-color: var(--brand);
+}
+
+.wisdom-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.wisdom-category {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--brand);
+}
+
+/* Tarot card styles */
+.tarot-card {
+  position: relative;
+  width: 200px;
+  height: 333px;
+  cursor: pointer;
+  perspective: 1000px;
+  transition: transform 0.3s ease;
+}
+
+.tarot-card:hover {
+  transform: translateY(-10px);
+}
+
+.tarot-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.tarot-card.flipped .tarot-card-inner {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tarot-card-back {
+  background: linear-gradient(
+    135deg,
+    var(--mystic-purple),
+    var(--cosmic-blue)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brand);
+}
+
+.tarot-card-back::before {
+  content: '✦';
+  font-size: 4rem;
+  color: var(--moon-glow);
+  opacity: 0.6;
+}
+
+.tarot-card-front {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .panel::before {
+    animation: none;
+  }
+}
+
+/* Dark/Light theme support */
+.light {
+  --bg: #f5f5f7;
+  --bg-2: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --brand: #7c3aed;
+  --brand-2: #6d28d9;
+  --accent: #059669;
+  --danger: #dc2626;
+  --shadow-deep: #e5e7eb;
+}
+
+.light body {
+  background: radial-gradient(1200px 600px at 10% -10%, #ede9fe, transparent 70%),
+              radial-gradient(1000px 500px at 110% 10%, #d1fae5, transparent 70%),
+              radial-gradient(800px 400px at 50% 120%, #f3e8ff, transparent 60%),
+              linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+
+.light .panel {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}

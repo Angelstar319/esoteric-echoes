@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Tarot Readings</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Interactive tarot card readings — single card, three-card spread, and Celtic Cross. Explore mystical guidance through the Major Arcana."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+    var mystical = document.createElement('script'); mystical.defer=true; mystical.src=baseRoot + '/assets/js/mystical.js'; document.head.appendChild(mystical);
+    var tarot = document.createElement('script'); tarot.defer=true; tarot.src=baseRoot + '/assets/js/tarot.js'; document.head.appendChild(tarot);
+  })();</script>
+  <style>
+    .reading-type-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .reading-type-card {
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .reading-type-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border-color: var(--brand);
+    }
+    
+    .reading-type-card .icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .reading-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin: 2rem 0;
+      min-height: 400px;
+    }
+    
+    .reading-cards.celtic-cross {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+    
+    .reading-cards.celtic-cross .tarot-card:nth-child(1) { grid-column: 3; grid-row: 3; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(2) { grid-column: 3; grid-row: 3; transform: rotate(90deg); }
+    .reading-cards.celtic-cross .tarot-card:nth-child(3) { grid-column: 3; grid-row: 4; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(4) { grid-column: 2; grid-row: 3; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(5) { grid-column: 3; grid-row: 2; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(6) { grid-column: 4; grid-row: 3; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(7) { grid-column: 5; grid-row: 1; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(8) { grid-column: 5; grid-row: 2; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(9) { grid-column: 5; grid-row: 3; }
+    .reading-cards.celtic-cross .tarot-card:nth-child(10) { grid-column: 5; grid-row: 4; }
+    
+    .card-position-label {
+      text-align: center;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    
+    .card-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.5rem;
+      background: rgba(11, 11, 18, 0.9);
+      color: var(--text);
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    .reading-interpretation {
+      margin: 2rem auto;
+      max-width: 800px;
+      padding: 2rem;
+    }
+    
+    .interpretation-text {
+      line-height: 1.8;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    
+    .interpretation-text strong {
+      color: var(--text);
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      .tarot-card {
+        width: 150px;
+        height: 250px;
+      }
+      
+      .reading-cards.celtic-cross {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .reading-cards.celtic-cross .tarot-card:nth-child(1) { grid-column: 2; grid-row: 2; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(2) { grid-column: 2; grid-row: 2; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(3) { grid-column: 2; grid-row: 3; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(4) { grid-column: 1; grid-row: 2; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(5) { grid-column: 2; grid-row: 1; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(6) { grid-column: 3; grid-row: 2; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(7) { grid-column: 1; grid-row: 4; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(8) { grid-column: 1; grid-row: 5; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(9) { grid-column: 2; grid-row: 5; }
+      .reading-cards.celtic-cross .tarot-card:nth-child(10) { grid-column: 3; grid-row: 5; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="hero container">
+    <div class="panel" style="padding:2rem;">
+      <p class="helper">✦ Divine Guidance ✦</p>
+      <h1>Tarot Readings</h1>
+      <p>Draw from the wisdom of the Major Arcana. Choose your reading type and let the cards reveal their messages.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="reading-types">
+      <h2 class="section-title"><span class="dot"></span><span>Choose Your Reading</span></h2>
+      
+      <div class="reading-type-selector">
+        <div class="reading-type-card panel" id="single-card-btn">
+          <div class="icon">🎴</div>
+          <h3>Single Card</h3>
+          <p class="mt-2">Quick insight into your current situation or question.</p>
+        </div>
+        
+        <div class="reading-type-card panel" id="three-card-btn">
+          <div class="icon">🔮</div>
+          <h3>Three Card Spread</h3>
+          <p class="mt-2">Explore past, present, and future energies.</p>
+        </div>
+        
+        <div class="reading-type-card panel" id="celtic-cross-btn">
+          <div class="icon">✨</div>
+          <h3>Celtic Cross</h3>
+          <p class="mt-2">Comprehensive 10-card reading for deep insight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading-container" style="margin-top: 3rem;">
+      <!-- Reading will be displayed here -->
+    </section>
+
+    <section id="reading-history" style="margin-top: 4rem;">
+      <h2 class="section-title"><span class="dot"></span><span>Your Reading History</span></h2>
+      <div id="history-container"></div>
+    </section>
+
+    <section style="margin-top: 4rem;">
+      <div class="panel" style="padding: 2rem;">
+        <h2>About Tarot Readings</h2>
+        <div class="prose mt-2">
+          <p>Tarot is a tool for self-reflection and intuitive guidance. The cards don't predict a fixed future—rather, they illuminate patterns, energies, and possibilities in your life.</p>
+          
+          <p class="mt-4">Each card in the Major Arcana represents a universal archetype or life lesson. When a card appears in your reading, consider how its energy relates to your question or situation.</p>
+          
+          <h3 class="mt-4">Reading the Cards</h3>
+          <p><strong>Upright:</strong> The card's energy is flowing naturally in your life.</p>
+          <p><strong>Reversed (↓):</strong> The energy may be blocked, internalized, or expressing itself in a challenging way.</p>
+          
+          <p class="mt-4">Remember: You are the ultimate interpreter of your reading. Trust your intuition and notice which meanings resonate most deeply with you.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+</body>
+</html>

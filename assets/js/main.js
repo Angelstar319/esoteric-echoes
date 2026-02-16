@@ -5,7 +5,9 @@ const Site = {
   nav: [
     { href: '/', label: 'Home' },
     { href: '/stories/', label: 'Stories' },
-    { href: '/digital-art.html', label: 'Digital Art' },
+    { href: '/wisdom.html', label: 'Wisdom' },
+    { href: '/tarot.html', label: 'Tarot' },
+    { href: '/digital-art.html', label: 'Art' },
     { href: '/share-your-thoughts.html', label: 'Share' },
     { href: '/contact.html', label: 'Contact' }
   ],
@@ -13,7 +15,8 @@ const Site = {
     github: 'https://github.com/',
     x: 'https://x.com/',
     instagram: 'https://instagram.com/'
-  }
+  },
+  computeBaseRoot: computeBaseRoot
 };
 
 function activePath(path){
@@ -39,6 +42,7 @@ function renderHeader(){
         <div class="spacer"></div>
         <nav class="menu" id="menu">${links}</nav>
         <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+        <button class="search-button" onclick="SiteSearch?.open()" aria-label="Search site">🔍</button>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌗</button>
       </div>
     </div>`;

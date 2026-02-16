@@ -13,6 +13,8 @@
     var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
     var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
     var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+    var mystical = document.createElement('script'); mystical.defer=true; mystical.src=baseRoot + '/assets/js/mystical.js'; document.head.appendChild(mystical);
+    var search = document.createElement('script'); search.defer=true; search.src=baseRoot + '/assets/js/search.js'; document.head.appendChild(search);
   })();</script>
 </head>
 <body>
@@ -25,7 +27,8 @@
       <p>Where stories meet stillness, and curiosity becomes a compass. Wander through reflective musings, fiction, and spiritual notes—then leave a trace of your own.</p>
       <div class="cta">
         <a class="btn" href="/stories/">Read Stories →</a>
-        <a class="btn outline" href="/share-your-thoughts.html">Share your thoughts</a>
+        <a class="btn" href="/wisdom.html">Explore Wisdom →</a>
+        <a class="btn outline" href="/tarot.html">Try Tarot Reading</a>
       </div>
     </div>
   </header>
@@ -34,20 +37,25 @@
     <h2 class="section-title"><span class="dot"></span><span>Featured</span></h2>
     <div class="grid">
       <article class="card panel">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📖</div>
+        <h3>The Art of Moon Gazing</h3>
+        <p class="helper">Lunar Wisdom</p>
+        <p class="mt-2">There is something profoundly transformative about standing beneath the moon's glow. A practice for connecting with celestial rhythms.</p>
+        <a class="btn mt-4 outline" href="/wisdom.html">Read More →</a>
+      </article>
+      <article class="card panel">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔮</div>
+        <h3>Daily Tarot</h3>
+        <p class="helper">Mystical Guidance</p>
+        <p class="mt-2">Draw from the wisdom of the Major Arcana. Let the cards illuminate your path with their ancient messages.</p>
+        <a class="btn mt-4 outline" href="/tarot.html">Draw a Card →</a>
+      </article>
+      <article class="card panel">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">✨</div>
         <h3>On Quiet Courage</h3>
-        <time datetime="2026-02-16">Updated Feb 16, 2026</time>
+        <p class="helper">Self-Reflection</p>
         <p class="mt-2">We tend to imagine courage as loud. But often, it is the steady choice to return—again and again—to what matters.</p>
-        <a class="btn mt-4 outline" href="/stories/self-reflection.html#quiet-courage">Read →</a>
-      </article>
-      <article class="card panel">
-        <h3>Listening for the Subtle</h3>
-        <p class="mt-2">Not every sign arrives like thunder. Some speak in the soft grammar of coincidence.</p>
-        <a class="btn mt-4 outline" href="/stories/spiritual.html#subtle">Read →</a>
-      </article>
-      <article class="card panel">
-        <h3>Digital Sigils</h3>
-        <p class="mt-2">A playful collection exploring geometry, color, and intention. Rendered as lightweight, web-friendly art tiles.</p>
-        <a class="btn mt-4 outline" href="/digital-art.html">View →</a>
+        <a class="btn mt-4 outline" href="/stories/self-reflection.html#quiet-courage">Read Story →</a>
       </article>
     </div>
   </main>

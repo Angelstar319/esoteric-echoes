@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cosmic-mandala-1",
+    "title": "Cosmic Mandala",
+    "description": "A sacred geometry pattern inspired by the cosmos, featuring interlocking circles and star patterns in deep purples and cosmic blues.",
+    "image": "/assets/images/art/cosmic-mandala.svg",
+    "tags": ["sacred geometry", "mandala", "cosmic"],
+    "date": "2026-02-10"
+  },
+  {
+    "id": "moonlight-reflection",
+    "title": "Moonlight Reflection",
+    "description": "An abstract representation of moonlight reflecting on water, using flowing gradients and ethereal color transitions.",
+    "image": "/assets/images/art/moonlight.svg",
+    "tags": ["abstract", "lunar", "water"],
+    "date": "2026-02-08"
+  },
+  {
+    "id": "constellation-dance",
+    "title": "Constellation Dance",
+    "description": "Stars connected in mystical patterns, dancing across a deep space background with aurora-like color shifts.",
+    "image": "/assets/images/art/constellation.svg",
+    "tags": ["stars", "cosmic", "abstract"],
+    "date": "2026-02-05"
+  },
+  {
+    "id": "sacred-spiral",
+    "title": "Sacred Spiral",
+    "description": "The eternal spiral pattern found throughout nature and the cosmos, rendered in gold and violet tones against darkness.",
+    "image": "/assets/images/art/spiral.svg",
+    "tags": ["sacred geometry", "spiral", "nature"],
+    "date": "2026-01-28"
+  }
+]

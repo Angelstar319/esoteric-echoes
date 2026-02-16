@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Wisdom</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#0b0b12"/>
+  <meta name="description" content="Reflections on lunar wisdom, meditation, intuition, and the mystical path. A collection of thoughtful essays for seekers."/>
+  <script>(function(){
+    var isGH = location.hostname.endsWith('github.io');
+    var firstSeg = location.pathname.split('/').filter(Boolean)[0] || '';
+    var baseRoot = isGH ? '/' + firstSeg : '';
+    var icon = document.createElement('link'); icon.rel='icon'; icon.type='image/svg+xml'; icon.href=baseRoot + '/assets/images/favicon.svg'; document.head.appendChild(icon);
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href=baseRoot + '/assets/css/styles.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.defer=true; js.src=baseRoot + '/assets/js/main.js'; document.head.appendChild(js);
+    var mystical = document.createElement('script'); mystical.defer=true; mystical.src=baseRoot + '/assets/js/mystical.js'; document.head.appendChild(mystical);
+    var markdown = document.createElement('script'); markdown.defer=true; markdown.src=baseRoot + '/assets/js/markdown.js'; document.head.appendChild(markdown);
+  })();</script>
+  <style>
+    .wisdom-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(12, 1fr);
+      margin: 2rem 0;
+    }
+    
+    .wisdom-card {
+      grid-column: span 6;
+      padding: 1.5rem;
+      cursor: pointer;
+    }
+    
+    .wisdom-card.featured {
+      grid-column: span 12;
+    }
+    
+    @media (max-width: 768px) {
+      .wisdom-card {
+        grid-column: span 12;
+      }
+    }
+    
+    .wisdom-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .category-filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .category-filter {
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    
+    .category-filter:hover,
+    .category-filter.active {
+      background: rgba(167, 139, 250, 0.15);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    
+    .wisdom-content {
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    
+    .wisdom-content h2,
+    .wisdom-content h3 {
+      color: var(--text);
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .wisdom-content p {
+      margin: 1rem 0;
+    }
+    
+    .wisdom-content strong {
+      color: var(--text);
+    }
+    
+    .read-more-btn {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .read-more-btn:hover {
+      color: var(--accent);
+    }
+    
+    .post-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(11, 11, 18, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .post-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .post-modal-content {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 3rem;
+      background: rgba(15, 15, 25, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    
+    .close-modal {
+      position: sticky;
+      top: 1rem;
+      float: right;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .related-posts {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .related-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .related-post-card {
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .related-post-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--brand);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="hero container">
+    <div class="panel" style="padding:2rem;">
+      <p class="helper">✦ Reflections & Musings ✦</p>
+      <h1>Wisdom</h1>
+      <p>Explorations of the mystical, the introspective, and the transformative. Thoughts on moon phases, meditation, intuition, and the inner journey.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="wisdom-header">
+      <h2 class="section-title"><span class="dot"></span><span>All Posts</span></h2>
+      <div class="category-filters" id="category-filters">
+        <button class="category-filter active" data-category="all">All</button>
+      </div>
+    </div>
+    
+    <div class="wisdom-grid" id="wisdom-posts-container">
+      <!-- Posts will be dynamically loaded here -->
+    </div>
+  </main>
+
+  <!-- Post Modal -->
+  <div id="post-modal" class="post-modal">
+    <div class="post-modal-content">
+      <button class="close-modal" onclick="WisdomPage.closePost()">✕</button>
+      <div id="modal-post-content"></div>
+    </div>
+  </div>
+
+  <footer></footer>
+  
+  <script>
+    (function() {
+      'use strict';
+      
+      let allPosts = [];
+      let currentFilter = 'all';
+      
+      // Load wisdom posts
+      async function loadPosts() {
+        try {
+          const baseRoot = window.Site?.computeBaseRoot ? window.Site.computeBaseRoot() : '';
+          const response = await fetch(`${baseRoot}/assets/data/wisdom-posts.json`);
+          allPosts = await response.json();
+          
+          // Sort by date (newest first)
+          allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+          
+          setupFilters();
+          displayPosts();
+        } catch (error) {
+          console.error('Error loading wisdom posts:', error);
+        }
+      }
+      
+      // Setup category filters
+      function setupFilters() {
+        const categories = ['all', ...new Set(allPosts.map(p => p.category))];
+        const filtersContainer = document.getElementById('category-filters');
+        
+        filtersContainer.innerHTML = categories.map(cat => 
+          `<button class="category-filter ${cat === 'all' ? 'active' : ''}" data-category="${cat}">${cat.charAt(0).toUpperCase() + cat.slice(1)}</button>`
+        ).join('');
+        
+        // Add click handlers
+        filtersContainer.querySelectorAll('.category-filter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentFilter = btn.dataset.category;
+            filtersContainer.querySelectorAll('.category-filter').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            displayPosts();
+          });
+        });
+      }
+      
+      // Display posts
+      function displayPosts() {
+        const container = document.getElementById('wisdom-posts-container');
+        const filteredPosts = currentFilter === 'all' 
+          ? allPosts 
+          : allPosts.filter(p => p.category === currentFilter);
+        
+        if (filteredPosts.length === 0) {
+          container.innerHTML = '<p class="center" style="grid-column: span 12;">No posts found in this category.</p>';
+          return;
+        }
+        
+        container.innerHTML = filteredPosts.map(post => {
+          const excerpt = post.content.split('\n\n')[0].substring(0, 200) + '...';
+          const date = new Date(post.date).toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+          });
+          
+          return `
+            <article class="wisdom-card panel ${post.featured ? 'featured' : ''}" onclick="WisdomPage.openPost('${post.id}')">
+              ${post.featured ? '<div style="display: inline-block; padding: 0.25rem 0.75rem; background: rgba(167, 139, 250, 0.2); border: 1px solid var(--brand); border-radius: 20px; font-size: 0.85rem; margin-bottom: 1rem;">✦ Featured</div>' : ''}
+              <h3>${post.title}</h3>
+              <div class="wisdom-meta">
+                <time>${date}</time>
+                <span class="wisdom-category">${post.category}</span>
+              </div>
+              <p class="mt-2">${excerpt}</p>
+              <a class="read-more-btn" onclick="event.stopPropagation(); WisdomPage.openPost('${post.id}')">Read more →</a>
+            </article>
+          `;
+        }).join('');
+      }
+      
+      // Open post in modal
+      function openPost(postId) {
+        const post = allPosts.find(p => p.id === postId);
+        if (!post) return;
+        
+        const date = new Date(post.date).toLocaleDateString('en-US', { 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        });
+        
+        const content = window.MarkdownParser ? window.MarkdownParser.parse(post.content) : post.content;
+        
+        const modalContent = document.getElementById('modal-post-content');
+        modalContent.innerHTML = `
+          <h1>${post.title}</h1>
+          <div class="wisdom-meta">
+            <time>${date}</time>
+            <span class="wisdom-category">${post.category}</span>
+          </div>
+          <div class="wisdom-content mt-4">${content}</div>
+          ${getRelatedPosts(post)}
+        `;
+        
+        const modal = document.getElementById('post-modal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      
+      // Get related posts
+      function getRelatedPosts(currentPost) {
+        const related = allPosts
+          .filter(p => p.id !== currentPost.id && p.category === currentPost.category)
+          .slice(0, 3);
+        
+        if (related.length === 0) return '';
+        
+        return `
+          <div class="related-posts">
+            <h3>Related Posts</h3>
+            <div class="related-posts-grid">
+              ${related.map(p => `
+                <div class="related-post-card" onclick="WisdomPage.openPost('${p.id}')">
+                  <h4>${p.title}</h4>
+                  <time style="font-size: 0.85rem; color: var(--muted);">${new Date(p.date).toLocaleDateString()}</time>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      
+      // Close post modal
+      function closePost() {
+        const modal = document.getElementById('post-modal');
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      
+      // Close modal on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePost();
+        }
+      });
+      
+      // Close modal on background click
+      document.getElementById('post-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'post-modal') {
+          closePost();
+        }
+      });
+      
+      // Export public API
+      window.WisdomPage = {
+        openPost,
+        closePost
+      };
+      
+      // Initialize
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadPosts);
+      } else {
+        loadPosts();
+      }
+    })();
+  </script>
+</body>
+</html>

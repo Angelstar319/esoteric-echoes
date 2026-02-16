@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Esoteric Echoes</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="github-api.js"></script>
+  <script src="admin.js"></script>
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <h1>✨ Admin Panel</h1>
+      </div>
+      <nav>
+        <ul class="sidebar-nav">
+          <li><a href="#" data-section="dashboard"><span class="icon">📊</span> Dashboard</a></li>
+          <li><a href="#" data-section="wisdom"><span class="icon">📖</span> Wisdom Posts</a></li>
+          <li><a href="#" data-section="stories"><span class="icon">📝</span> Stories</a></li>
+          <li><a href="#" data-section="artwork"><span class="icon">🎨</span> Digital Art</a></li>
+          <li><a href="#" data-section="settings"><span class="icon">⚙️</span> Settings</a></li>
+          <li><a href="#" onclick="AdminPanel.logout(); return false;"><span class="icon">🚪</span> Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Dashboard Section -->
+      <section id="section-dashboard" class="admin-section">
+        <h2>Dashboard</h2>
+        <div class="panel">
+          <h3>Welcome to the Admin Panel</h3>
+          <p>Manage your Esoteric Echoes content from here. Use the sidebar to navigate between different content types.</p>
+          
+          <div class="btn-group mt-3">
+            <button class="btn" onclick="AdminPanel.navigateToSection('wisdom')">📖 Manage Wisdom Posts</button>
+            <button class="btn" onclick="AdminPanel.navigateToSection('stories')">📝 Manage Stories</button>
+            <button class="btn" onclick="AdminPanel.navigateToSection('artwork')">🎨 Manage Artwork</button>
+          </div>
+        </div>
+
+        <div class="panel mt-3">
+          <h3>Quick Stats</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+            <div class="panel" style="text-align: center;">
+              <h4 style="margin: 0;">Wisdom Posts</h4>
+              <p style="font-size: 2rem; margin: 0.5rem 0;" id="stats-wisdom">0</p>
+            </div>
+            <div class="panel" style="text-align: center;">
+              <h4 style="margin: 0;">Stories</h4>
+              <p style="font-size: 2rem; margin: 0.5rem 0;" id="stats-stories">0</p>
+            </div>
+            <div class="panel" style="text-align: center;">
+              <h4 style="margin: 0;">Artwork</h4>
+              <p style="font-size: 2rem; margin: 0.5rem 0;" id="stats-artwork">0</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wisdom Posts Section -->
+      <section id="section-wisdom" class="admin-section" style="display: none;">
+        <h2>Wisdom Posts</h2>
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>All Posts</h3>
+            <div class="btn-group">
+              <button class="btn" onclick="AdminPanel.openWisdomPostEditor()">+ New Post</button>
+              <button class="btn btn-secondary" onclick="AdminPanel.exportData('wisdom')">📥 Export JSON</button>
+            </div>
+          </div>
+          <div id="wisdom-posts-list"></div>
+        </div>
+      </section>
+
+      <!-- Stories Section -->
+      <section id="section-stories" class="admin-section" style="display: none;">
+        <h2>Stories</h2>
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>All Stories</h3>
+            <div class="btn-group">
+              <button class="btn" onclick="alert('Story editor coming soon')">+ New Story</button>
+              <button class="btn btn-secondary" onclick="AdminPanel.exportData('stories')">📥 Export JSON</button>
+            </div>
+          </div>
+          <div id="stories-list"></div>
+        </div>
+      </section>
+
+      <!-- Artwork Section -->
+      <section id="section-artwork" class="admin-section" style="display: none;">
+        <h2>Digital Art</h2>
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>All Artwork</h3>
+            <div class="btn-group">
+              <button class="btn" onclick="alert('Artwork editor coming soon')">+ New Artwork</button>
+              <button class="btn btn-secondary" onclick="AdminPanel.exportData('artwork')">📥 Export JSON</button>
+            </div>
+          </div>
+          <div id="artwork-list"></div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="section-settings" class="admin-section" style="display: none;">
+        <h2>Settings</h2>
+        
+        <!-- GitHub Settings -->
+        <div class="panel">
+          <h3>GitHub Integration</h3>
+          <p class="text-muted">Configure GitHub to automatically save changes to your repository.</p>
+          
+          <div id="github-settings">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="github-owner">Repository Owner</label>
+                <input type="text" id="github-owner" placeholder="username">
+                <small>Your GitHub username or organization</small>
+              </div>
+              <div class="form-group">
+                <label for="github-repo">Repository Name</label>
+                <input type="text" id="github-repo" placeholder="repo-name">
+                <small>The repository name (e.g., "passive_income")</small>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="github-token">Personal Access Token</label>
+              <input type="password" id="github-token" placeholder="ghp_...">
+              <small>Create a token with 'repo' scope at: <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a></small>
+            </div>
+            
+            <div class="btn-group">
+              <button class="btn" onclick="AdminPanel.saveGitHubSettings()">Save Settings</button>
+              <button class="btn btn-secondary" onclick="AdminPanel.testGitHubConnection()">Test Connection</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password Change -->
+        <div class="panel mt-3">
+          <h3>Change Password</h3>
+          <form id="password-change-form" onsubmit="return false;">
+            <div class="form-group">
+              <label for="current-password">Current Password</label>
+              <input type="password" id="current-password" required>
+            </div>
+            <div class="form-group">
+              <label for="new-password">New Password</label>
+              <input type="password" id="new-password" required>
+            </div>
+            <div class="form-group">
+              <label for="confirm-password">Confirm New Password</label>
+              <input type="password" id="confirm-password" required>
+            </div>
+            <button type="button" class="btn" onclick="changeAdminPassword()">Change Password</button>
+          </form>
+        </div>
+
+        <!-- Instructions -->
+        <div class="panel mt-3">
+          <h3>How to Use</h3>
+          <ol>
+            <li>Create a GitHub Personal Access Token with 'repo' scope</li>
+            <li>Enter your repository details and token above</li>
+            <li>Click "Test Connection" to verify</li>
+            <li>Once configured, all changes will be saved to your repository</li>
+            <li>If GitHub is not configured, changes are saved to localStorage</li>
+            <li>Use "Export JSON" buttons to download data files for manual upload</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Wisdom Post Editor Modal -->
+  <div id="wisdom-editor-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Wisdom Post</h3>
+        <button class="close-modal" onclick="AdminPanel.closeModal('wisdom-editor-modal')">✕</button>
+      </div>
+      
+      <form onsubmit="event.preventDefault(); AdminPanel.saveWisdomPost();">
+        <input type="hidden" id="wisdom-post-id">
+        <input type="hidden" id="wisdom-editor-index">
+        
+        <div class="form-group">
+          <label for="wisdom-post-title">Title</label>
+          <input type="text" id="wisdom-post-title" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="wisdom-post-date">Date</label>
+            <input type="date" id="wisdom-post-date" required>
+          </div>
+          <div class="form-group">
+            <label for="wisdom-post-category">Category</label>
+            <select id="wisdom-post-category">
+              <option value="lunar wisdom">Lunar Wisdom</option>
+              <option value="meditation">Meditation</option>
+              <option value="intuition">Intuition</option>
+              <option value="spiritual">Spiritual</option>
+              <option value="self-reflection">Self-Reflection</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="wisdom-post-content">Content (Markdown)</label>
+          <textarea id="wisdom-post-content" rows="15" required></textarea>
+          <small>Supports markdown formatting: ## Headers, **bold**, *italic*, etc.</small>
+        </div>
+        
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="wisdom-post-featured">
+          <label for="wisdom-post-featured">Featured Post</label>
+        </div>
+        
+        <div class="btn-group">
+          <button type="submit" class="btn">Save Post</button>
+          <button type="button" class="btn btn-secondary" onclick="AdminPanel.closeModal('wisdom-editor-modal')">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function changeAdminPassword() {
+      const current = document.getElementById('current-password').value;
+      const newPass = document.getElementById('new-password').value;
+      const confirm = document.getElementById('confirm-password').value;
+      
+      if (newPass !== confirm) {
+        alert('New passwords do not match');
+        return;
+      }
+      
+      AdminPanel.changePassword(current, newPass)
+        .then(() => {
+          alert('Password changed successfully');
+          document.getElementById('password-change-form').reset();
+        })
+        .catch(error => alert(error.message));
+    }
+  </script>
+</body>
+</html>
