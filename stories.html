@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Esoteric Echoes – Stories</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Spiritual, fictional, and family tales that ripple across time." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="stories">
+  <div class="aurora-bg"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-mark">◎</span>
+      <span class="logo-text">Esoteric Echoes</span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="stories.html" class="nav-link nav-link-active">Stories</a>
+      <a href="wisdom.html" class="nav-link">Wisdom</a>
+      <a href="art.html" class="nav-link">Digital Art</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="tarot.html" class="nav-link">Tarot</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </nav>
+
+    <button class="search-button" type="button" aria-label="Open search">
+      <span class="search-icon">🔍</span>
+      <span class="search-hint">/</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="section section-soft">
+      <header class="section-header">
+        <h1>Stories</h1>
+        <p>Spiritual, fictional, and family tales that ripple across time.</p>
+      </header>
+      <div id="stories-list" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <p class="moon-phase-text">Current Moon: <span id="moon-phase-label">Loading...</span></p>
+      <p class="footer-note">Crafted with curiosity and quiet magic.</p>
+    </div>
+    <div class="footer-right">
+      <p class="footer-small">© <span id="year"></span> Esoteric Echoes</p>
+    </div>
+  </footer>
+
+  <div class="search-modal" aria-hidden="true">
+    <div class="search-modal-backdrop"></div>
+    <div class="search-modal-panel" role="dialog" aria-modal="true" aria-label="Site search">
+      <div class="search-modal-header">
+        <input type="search" class="search-input" placeholder="Search stories, wisdom, tarot..." aria-label="Search site" />
+        <button class="search-close" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results">
+        <p class="search-empty">Start typing to search.</p>
+        <ul class="search-results-list"></ul>
+      </div>
+      <p class="search-hint-row"><span>Press <kbd>Esc</kbd> to close</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Esoteric Echoes – Admin Portal ⚙️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Admin portal for Esoteric Echoes content management." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin">
+  <div class="aurora-bg aurora-bg-deep"></div>
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark">◎</span><span class="logo-text">Esoteric Echoes</span></div>
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="stories.html" class="nav-link">Stories</a>
+      <a href="wisdom.html" class="nav-link">Wisdom</a>
+      <a href="art.html" class="nav-link">Digital Art</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="tarot.html" class="nav-link">Tarot</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="admin.html" class="nav-link nav-link-active">Admin</a>
+    </nav>
+    <button class="search-button" type="button" aria-label="Open search"><span class="search-icon">🔍</span><span class="search-hint">/</span></button>
+  </header>
+  <main class="admin-layout">
+    <section id="admin-login-section" class="admin-card">
+      <h1>Admin Portal</h1>
+      <p class="admin-text">This portal lets the site owner manage stories, wisdom, art, journal entries, and contact messages. Changes are stored in this browser (localStorage) and can be exported as JSON and text files.</p>
+      <form id="admin-login-form" class="admin-form" autocomplete="off">
+        <label>Admin passphrase<input type="password" id="admin-password" required /></label>
+        <button type="submit" class="btn btn-primary">Enter Admin Realm ⚙️</button>
+        <p id="admin-login-status" class="admin-status"></p>
+      </form>
+    </section>
+
+    <section id="admin-panels" class="admin-panels" hidden>
+      <header class="admin-header-row">
+        <h1>Content Management</h1>
+        <button id="admin-logout-btn" class="btn btn-ghost btn-small" type="button">Exit Admin</button>
+      </header>
+
+      <section class="admin-card">
+        <h2>Stories</h2>
+        <p class="admin-text">Write freely, or drag & drop <strong>.txt</strong> files onto this card to create stories automatically.</p>
+        <div class="admin-drop-zone" data-drop-type="story">Drop story .txt files here</div>
+        <form id="admin-stories-add-form" class="admin-form">
+          <input type="text" id="admin-story-title" placeholder="Title" required />
+          <input type="text" id="admin-story-category" placeholder="Category" />
+          <input type="text" id="admin-story-tags" placeholder="Tags (comma separated)" />
+          <input type="text" id="admin-story-excerpt" placeholder="Short excerpt" />
+          <label>Body<textarea id="admin-story-body" rows="5" placeholder="Full story body (no hard limits)"></textarea></label>
+          <button type="submit" class="btn btn-primary btn-small">Save Story</button>
+        </form>
+        <ul id="admin-stories-list" class="admin-list"></ul>
+      </section>
+
+      <section class="admin-card">
+        <h2>Wisdom Posts</h2>
+        <p class="admin-text">Drag & drop <strong>.txt</strong> files here, or write directly.</p>
+        <div class="admin-drop-zone" data-drop-type="wisdom">Drop wisdom .txt files here</div>
+        <form id="admin-wisdom-add-form" class="admin-form">
+          <input type="text" id="admin-wisdom-title" placeholder="Title" required />
+          <input type="text" id="admin-wisdom-category" placeholder="Category" />
+          <input type="text" id="admin-wisdom-tags" placeholder="Tags (comma separated)" />
+          <input type="text" id="admin-wisdom-excerpt" placeholder="Short excerpt" />
+          <label>Body<textarea id="admin-wisdom-body" rows="5" placeholder="Full wisdom body"></textarea></label>
+          <button type="submit" class="btn btn-primary btn-small">Save Wisdom</button>
+        </form>
+        <ul id="admin-wisdom-list" class="admin-list"></ul>
+      </section>
+
+      <section class="admin-card">
+        <h2>Digital Art</h2>
+        <p class="admin-text">Drag & drop <strong>image files</strong> (PNG/JPG) here to attach art to tiles.</p>
+        <div class="admin-drop-zone" data-drop-type="art">Drop art images here</div>
+        <form id="admin-art-add-form" class="admin-form">
+          <input type="text" id="admin-art-title" placeholder="Title" required />
+          <input type="text" id="admin-art-caption" placeholder="Caption / subtitle" />
+          <select id="admin-art-variant">
+            <option value="1">Aurora Variant 1</option>
+            <option value="2">Aurora Variant 2</option>
+            <option value="3">Aurora Variant 3</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-small">Save Art Tile</button>
+        </form>
+        <ul id="admin-art-list" class="admin-list"></ul>
+      </section>
+
+      <section class="admin-card">
+        <h2>Journal Entries</h2>
+        <p class="admin-text">Drag & drop <strong>.txt</strong> files here, or free-write below.</p>
+        <div class="admin-drop-zone" data-drop-type="journal">Drop journal .txt files here</div>
+        <form id="admin-journal-add-form" class="admin-form">
+          <input type="text" id="admin-journal-title" placeholder="Title" required />
+          <input type="text" id="admin-journal-mood" placeholder="Mood / tag" />
+          <input type="text" id="admin-journal-excerpt" placeholder="Short reflection" />
+          <label>Body<textarea id="admin-journal-body" rows="5" placeholder="Full journal entry"></textarea></label>
+          <button type="submit" class="btn btn-primary btn-small">Save Entry</button>
+        </form>
+        <ul id="admin-journal-list" class="admin-list"></ul>
+      </section>
+
+      <section class="admin-card">
+        <h2>Contact Messages</h2>
+        <p class="admin-text">Messages submitted through the public contact form are stored here (browser-only). You can export them as a text log.</p>
+        <ul id="admin-contacts-list" class="admin-list"></ul>
+        <button id="admin-contacts-export-txt" class="btn btn-ghost btn-small" type="button">Download Messages as .txt</button>
+      </section>
+
+      <section class="admin-card">
+        <h2>Backup &amp; Sync</h2>
+        <p class="admin-text">Export your current content as JSON (for backups or to paste into the code), or import JSON that you previously exported.</p>
+        <div class="admin-backup-row">
+          <button id="admin-export-btn" class="btn btn-ghost" type="button">Export JSON</button>
+          <label class="admin-import-label">Import JSON<input type="file" id="admin-import-input" accept="application/json" /></label>
+        </div>
+        <textarea id="admin-export-output" class="admin-export-output" rows="6" placeholder="Exported JSON will appear here."></textarea>
+      </section>
+    </section>
+  </main>
+
+  <div class="search-modal" aria-hidden="true">
+    <div class="search-modal-backdrop"></div>
+    <div class="search-modal-panel" role="dialog" aria-modal="true" aria-label="Site search">
+      <div class="search-modal-header"><input type="search" class="search-input" placeholder="Search stories, wisdom, tarot..." aria-label="Search site" /><button class="search-close" type="button" aria-label="Close search">✕</button></div>
+      <div class="search-results"><p class="search-empty">Start typing to search.</p><ul class="search-results-list"></ul></div>
+      <p class="search-hint-row"><span>Press <kbd>Esc</kbd> to close</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

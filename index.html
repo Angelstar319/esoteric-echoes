@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Esoteric Echoes ✨🌙🔮</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Esoteric Echoes – a mystical space for stories, wisdom, art, journal musings, and tarot." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <div class="aurora-bg"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-mark">◎</span>
+      <span class="logo-text">Esoteric Echoes</span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link nav-link-active">Home</a>
+      <a href="stories.html" class="nav-link">Stories</a>
+      <a href="wisdom.html" class="nav-link">Wisdom</a>
+      <a href="art.html" class="nav-link">Digital Art</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="tarot.html" class="nav-link">Tarot</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </nav>
+
+    <button class="search-button" type="button" aria-label="Open search">
+      <span class="search-icon">🔍</span>
+      <span class="search-hint">/</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-kicker">A Sanctuary of Story &amp; Symbol</p>
+        <h1 class="hero-title">Esoteric Echoes</h1>
+        <p class="hero-subtitle">
+          A mystical space for <span class="highlight">stories</span>,
+          whispered <span class="highlight">wisdom</span>, shimmering
+          <span class="highlight">art</span>, and tarot reflections that
+          echo through the inner cosmos.
+        </p>
+        <div class="hero-actions">
+          <a href="tarot.html" class="btn btn-primary">Draw a Card 🔮</a>
+          <a href="wisdom.html" class="btn btn-ghost">Read Wisdom ✨</a>
+        </div>
+        <p class="hero-note">
+          Tip: Press <kbd>/</kbd> to open search. Press <kbd>Esc</kbd> to close it.
+        </p>
+      </div>
+
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring orbit-ring-1"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <div class="orbit-node orbit-node-moon"></div>
+        <div class="orbit-node orbit-node-star"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <header class="section-header">
+        <h2>Welcome</h2>
+        <p>Choose a doorway below to wander into stories, wisdom, art, or tarot.</p>
+      </header>
+      <div class="card-grid">
+        <article class="mystic-card">
+          <h3>Stories</h3>
+          <p class="card-body">Spiritual, fictional, and family tales that ripple across time.</p>
+          <a href="stories.html" class="card-more">Enter Stories</a>
+        </article>
+        <article class="mystic-card">
+          <h3>Wisdom</h3>
+          <p class="card-body">Lunar musings, meditations, and quiet guidance.</p>
+          <a href="wisdom.html" class="card-more">Enter Wisdom</a>
+        </article>
+        <article class="mystic-card">
+          <h3>Digital Art</h3>
+          <p class="card-body">Mystical visuals born of pixels, dreams, and starlight.</p>
+          <a href="art.html" class="card-more">Enter Gallery</a>
+        </article>
+        <article class="mystic-card">
+          <h3>Journal</h3>
+          <p class="card-body">Inner weather reports and reflections from the day-to-day soul.</p>
+          <a href="journal.html" class="card-more">Enter Journal</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <p class="moon-phase-text">Current Moon: <span id="moon-phase-label">Loading...</span></p>
+      <p class="footer-note">Crafted with curiosity and quiet magic.</p>
+    </div>
+    <div class="footer-right">
+      <p class="footer-small">© <span id="year"></span> Esoteric Echoes</p>
+    </div>
+  </footer>
+
+  <!-- SEARCH MODAL -->
+  <div class="search-modal" aria-hidden="true">
+    <div class="search-modal-backdrop"></div>
+    <div class="search-modal-panel" role="dialog" aria-modal="true" aria-label="Site search">
+      <div class="search-modal-header">
+        <input type="search" class="search-input" placeholder="Search stories, wisdom, tarot..." aria-label="Search site" />
+        <button class="search-close" type="button" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results">
+        <p class="search-empty">Start typing to search.</p>
+        <ul class="search-results-list"></ul>
+      </div>
+      <p class="search-hint-row"><span>Press <kbd>Esc</kbd> to close</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
